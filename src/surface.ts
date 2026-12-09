@@ -38,7 +38,8 @@ export async function openSurface(stage: HTMLElement, select: () => void, unavai
   key.position.set(-1, 0.65, 1.3)
   scene.add(key)
 
-  const sphere = new THREE.Box3().setFromObject(cortex).getBoundingSphere(new THREE.Sphere())
+  const bounds = new THREE.Box3().setFromObject(cortex)
+  const sphere = bounds.getBoundingSphere(new THREE.Sphere())
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10 * sphere.radius)
   camera.up.set(0, 0, 1)
   camera.position.copy(sphere.center)
@@ -50,17 +51,25 @@ export async function openSurface(stage: HTMLElement, select: () => void, unavai
   orbit.maxZoom = 5
   orbit.update()
   orbit.saveState()
-  const render = () => renderer.render(scene, camera)
-  orbit.addEventListener('change', render)
-  function resize() {
-    const { width, height } = stage.getBoundingClientRect()
-    const aspect = width / height
-    const halfHeight = Math.max(sphere.radius * 0.64, sphere.radius * 0.89 / aspect)
+  const viewBounds = new THREE.Box3()
+  let aspect = 1
+  function render() {
+    camera.updateMatrixWorld()
+    viewBounds.copy(bounds).applyMatrix4(camera.matrixWorldInverse)
+    // Keep the lateral framing and allow extra room when the long axis turns upright.
+    const halfHeight = Math.max(sphere.radius * 0.64, sphere.radius * 0.89 / aspect,
+      viewBounds.max.y * 1.04, viewBounds.max.x * 1.04 / aspect)
     camera.left = -halfHeight * aspect
     camera.right = -camera.left
     camera.top = halfHeight
     camera.bottom = -halfHeight
     camera.updateProjectionMatrix()
+    renderer.render(scene, camera)
+  }
+  orbit.addEventListener('change', render)
+  function resize() {
+    const { width, height } = stage.getBoundingClientRect()
+    aspect = width / height
     renderer.setSize(width, height, false)
     render()
   }
