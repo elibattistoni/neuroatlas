@@ -14,22 +14,21 @@ function selectPrecentral() {
 }
 parcel.addEventListener('click', selectPrecentral)
 
-function showFallback() {
-  highlight = undefined
-  reset.hidden = true
-  notice.hidden = false
+function setAvailable(ready: boolean) {
+  reset.hidden = !ready
+  notice.hidden = ready
   notice.textContent = '3D surface unavailable'
-  guide.textContent = 'Use the region index to explore the anatomy.'
+  guide.textContent = ready
+    ? 'Drag to rotate · Scroll or pinch to zoom · Click the precentral gyrus to select'
+    : 'Use the region index to explore the anatomy.'
 }
 
 async function start() {
   const { openSurface } = await import('./surface')
-  const viewer = await openSurface(document.querySelector('#stage')!, selectPrecentral, showFallback)
+  const viewer = await openSurface(document.querySelector('#stage')!, selectPrecentral, setAvailable)
   highlight = viewer.highlight
   if (!card.hidden) highlight()
-  notice.hidden = true
-  reset.hidden = false
   reset.addEventListener('click', viewer.reset)
-  guide.textContent = 'Drag to rotate · Scroll or pinch to zoom · Click the precentral gyrus to select'
+  setAvailable(true)
 }
-start().catch(showFallback)
+start().catch(() => setAvailable(false))

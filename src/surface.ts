@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 type Parcel = { file: string; offset: number; vertices: number; triangles: number }
 const precentral = 'lh.pial.DK.precentral.obj'
 
-export async function openSurface(stage: HTMLElement, select: () => void, unavailable: () => void) {
+export async function openSurface(stage: HTMLElement, select: () => void, setAvailable: (ready: boolean) => void) {
   const base = import.meta.env.BASE_URL + 'anatomy/'
   const [manifest, data] = await Promise.all(['parcels.json', 'left.bin'].map(path => fetch(base + path)))
   if (!manifest.ok || !data.ok) throw new Error('Surface download failed')
@@ -54,6 +54,7 @@ export async function openSurface(stage: HTMLElement, select: () => void, unavai
   const viewBounds = new THREE.Box3()
   let aspect = 1
   function render() {
+    if (canvas.hidden) return
     camera.updateMatrixWorld()
     viewBounds.copy(bounds).applyMatrix4(camera.matrixWorldInverse)
     // Keep the lateral framing and allow extra room when the long axis turns upright.
@@ -98,10 +99,16 @@ export async function openSurface(stage: HTMLElement, select: () => void, unavai
     if (ray.intersectObjects(cortex.children, false)[0]?.object === target) select()
   })
   canvas.addEventListener('webglcontextlost', () => {
-    observer.disconnect()
-    orbit.dispose()
+    tap = undefined
+    orbit.enabled = false
     canvas.hidden = true
-    unavailable()
+    setAvailable(false)
+  })
+  canvas.addEventListener('webglcontextrestored', () => {
+    canvas.hidden = false
+    orbit.enabled = true
+    resize()
+    setAvailable(true)
   })
   const selected = neutral.clone()
   selected.color.setHex(0x298376)
