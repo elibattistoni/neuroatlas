@@ -1,0 +1,212 @@
+[
+  {
+    "file": "lh.pial.DK.bankssts.obj",
+    "offset": 0,
+    "vertices": 3020,
+    "triangles": 4628
+  },
+  {
+    "file": "lh.pial.DK.caudalanteriorcingulate.obj",
+    "offset": 91776,
+    "vertices": 1446,
+    "triangles": 1968
+  },
+  {
+    "file": "lh.pial.DK.caudalmiddlefrontal.obj",
+    "offset": 132744,
+    "vertices": 5308,
+    "triangles": 8876
+  },
+  {
+    "file": "lh.pial.DK.cuneus.obj",
+    "offset": 302952,
+    "vertices": 3258,
+    "triangles": 5115
+  },
+  {
+    "file": "lh.pial.DK.entorhinal.obj",
+    "offset": 403428,
+    "vertices": 1376,
+    "triangles": 1717
+  },
+  {
+    "file": "lh.pial.DK.frontalpole.obj",
+    "offset": 440544,
+    "vertices": 629,
+    "triangles": 813
+  },
+  {
+    "file": "lh.pial.DK.fusiform.obj",
+    "offset": 457848,
+    "vertices": 6581,
+    "triangles": 10880
+  },
+  {
+    "file": "lh.pial.DK.inferiorparietal.obj",
+    "offset": 667380,
+    "vertices": 9481,
+    "triangles": 16555
+  },
+  {
+    "file": "lh.pial.DK.inferiortemporal.obj",
+    "offset": 979812,
+    "vertices": 7137,
+    "triangles": 11793
+  },
+  {
+    "file": "lh.pial.DK.insula.obj",
+    "offset": 1206972,
+    "vertices": 4696,
+    "triangles": 7579
+  },
+  {
+    "file": "lh.pial.DK.isthmuscingulate.obj",
+    "offset": 1354272,
+    "vertices": 2682,
+    "triangles": 3850
+  },
+  {
+    "file": "lh.pial.DK.lateraloccipital.obj",
+    "offset": 1432656,
+    "vertices": 8661,
+    "triangles": 15099
+  },
+  {
+    "file": "lh.pial.DK.lateralorbitofrontal.obj",
+    "offset": 1717776,
+    "vertices": 6440,
+    "triangles": 10975
+  },
+  {
+    "file": "lh.pial.DK.lingual.obj",
+    "offset": 1926756,
+    "vertices": 6071,
+    "triangles": 10343
+  },
+  {
+    "file": "lh.pial.DK.medialorbitofrontal.obj",
+    "offset": 2123724,
+    "vertices": 4419,
+    "triangles": 6749
+  },
+  {
+    "file": "lh.pial.DK.middletemporal.obj",
+    "offset": 2257740,
+    "vertices": 7311,
+    "triangles": 11813
+  },
+  {
+    "file": "lh.pial.DK.paracentral.obj",
+    "offset": 2487228,
+    "vertices": 3457,
+    "triangles": 5648
+  },
+  {
+    "file": "lh.pial.DK.parahippocampal.obj",
+    "offset": 2596488,
+    "vertices": 2396,
+    "triangles": 3545
+  },
+  {
+    "file": "lh.pial.DK.parsopercularis.obj",
+    "offset": 2667780,
+    "vertices": 3511,
+    "triangles": 5518
+  },
+  {
+    "file": "lh.pial.DK.parsorbitalis.obj",
+    "offset": 2776128,
+    "vertices": 1442,
+    "triangles": 2084
+  },
+  {
+    "file": "lh.pial.DK.parstriangularis.obj",
+    "offset": 2818440,
+    "vertices": 2754,
+    "triangles": 4358
+  },
+  {
+    "file": "lh.pial.DK.pericalcarine.obj",
+    "offset": 2903784,
+    "vertices": 2949,
+    "triangles": 4455
+  },
+  {
+    "file": "lh.pial.DK.postcentral.obj",
+    "offset": 2992632,
+    "vertices": 8633,
+    "triangles": 14572
+  },
+  {
+    "file": "lh.pial.DK.posteriorcingulate.obj",
+    "offset": 3271092,
+    "vertices": 2570,
+    "triangles": 3955
+  },
+  {
+    "file": "lh.pial.DK.precentral.obj",
+    "offset": 3349392,
+    "vertices": 11107,
+    "triangles": 19006
+  },
+  {
+    "file": "lh.pial.DK.precuneus.obj",
+    "offset": 3710748,
+    "vertices": 7431,
+    "triangles": 12582
+  },
+  {
+    "file": "lh.pial.DK.rostralanteriorcingulate.obj",
+    "offset": 3950904,
+    "vertices": 2100,
+    "triangles": 3073
+  },
+  {
+    "file": "lh.pial.DK.rostralmiddlefrontal.obj",
+    "offset": 4012980,
+    "vertices": 10521,
+    "triangles": 18461
+  },
+  {
+    "file": "lh.pial.DK.superiorfrontal.obj",
+    "offset": 4360764,
+    "vertices": 14388,
+    "triangles": 25822
+  },
+  {
+    "file": "lh.pial.DK.superiorparietal.obj",
+    "offset": 4843284,
+    "vertices": 9919,
+    "triangles": 16942
+  },
+  {
+    "file": "lh.pial.DK.superiortemporal.obj",
+    "offset": 5165616,
+    "vertices": 7700,
+    "triangles": 12810
+  },
+  {
+    "file": "lh.pial.DK.supramarginal.obj",
+    "offset": 5411736,
+    "vertices": 8359,
+    "triangles": 14522
+  },
+  {
+    "file": "lh.pial.DK.temporalpole.obj",
+    "offset": 5686308,
+    "vertices": 1173,
+    "triangles": 1646
+  },
+  {
+    "file": "lh.pial.DK.transversetemporal.obj",
+    "offset": 5720136,
+    "vertices": 1159,
+    "triangles": 1604
+  },
+  {
+    "file": "lh.pial.DK.unknown.obj",
+    "offset": 5753292,
+    "vertices": 9539,
+    "triangles": 16614
+  }
+]
