@@ -1,0 +1,103 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+
+type Parcel = { file: string; offset: number; vertices: number; triangles: number }
+const precentral = 'lh.pial.DK.precentral.obj'
+
+export async function openSurface(stage: HTMLElement, select: () => void, unavailable: () => void) {
+  const base = import.meta.env.BASE_URL + 'anatomy/'
+  const [manifest, data] = await Promise.all(['parcels.json', 'left.bin'].map(path => fetch(base + path)))
+  if (!manifest.ok || !data.ok) throw new Error('Surface download failed')
+  const parcels: Parcel[] = await manifest.json()
+  const buffer = await data.arrayBuffer()
+  const cortex = new THREE.Group()
+  const neutral = new THREE.MeshStandardMaterial({ color: 0xbfbab0, roughness: 0.91 })
+  for (const parcel of parcels) {
+    const geometry = new THREE.BufferGeometry()
+    const vertices = new Float32Array(buffer, parcel.offset, parcel.vertices * 3)
+    const faces = new Uint32Array(buffer, parcel.offset + vertices.byteLength, parcel.triangles * 3)
+    geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3))
+    geometry.setIndex(new THREE.BufferAttribute(faces, 1))
+    geometry.computeVertexNormals()
+    const mesh = new THREE.Mesh(geometry, neutral)
+    mesh.name = parcel.file
+    cortex.add(mesh)
+  }
+  const target = cortex.getObjectByName(precentral)
+  if (!(target instanceof THREE.Mesh)) throw new Error('Missing precentral gyrus')
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+  const canvas = renderer.domElement
+  canvas.setAttribute('role', 'img')
+  canvas.setAttribute('aria-label', 'Rotatable left cerebral hemisphere')
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  stage.append(canvas)
+  const scene = new THREE.Scene()
+  scene.add(cortex, new THREE.HemisphereLight(0xfffaf0, 0x858b85, 1.45))
+  const key = new THREE.DirectionalLight(0xfff6e8, 2.45)
+  key.position.set(-1, 0.65, 1.3)
+  scene.add(key)
+
+  const sphere = new THREE.Box3().setFromObject(cortex).getBoundingSphere(new THREE.Sphere())
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10 * sphere.radius)
+  camera.up.set(0, 0, 1)
+  camera.position.copy(sphere.center)
+  camera.position.x -= sphere.radius * 3
+  const orbit = new OrbitControls(camera, canvas)
+  orbit.target.copy(sphere.center)
+  orbit.enablePan = false
+  orbit.minZoom = 0.6
+  orbit.maxZoom = 5
+  orbit.update()
+  orbit.saveState()
+  const render = () => renderer.render(scene, camera)
+  orbit.addEventListener('change', render)
+  function resize() {
+    const { width, height } = stage.getBoundingClientRect()
+    const aspect = width / height
+    const halfHeight = Math.max(sphere.radius * 0.64, sphere.radius * 0.89 / aspect)
+    camera.left = -halfHeight * aspect
+    camera.right = -camera.left
+    camera.top = halfHeight
+    camera.bottom = -halfHeight
+    camera.updateProjectionMatrix()
+    renderer.setSize(width, height, false)
+    render()
+  }
+  const observer = new ResizeObserver(resize)
+  observer.observe(stage)
+  resize()
+
+  // Test all surfaces so nearer neutral cortex occludes the selectable parcel.
+  const ray = new THREE.Raycaster()
+  let tap: { id: number; x: number; y: number } | undefined
+  canvas.addEventListener('pointerdown', event => {
+    tap = event.isPrimary && event.button === 0
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined
+  })
+  canvas.addEventListener('pointermove', event => {
+    if (tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 4) tap = undefined
+  })
+  canvas.addEventListener('pointercancel', () => { tap = undefined })
+  canvas.addEventListener('pointerup', event => {
+    if (tap?.id !== event.pointerId) return
+    tap = undefined
+    const rect = canvas.getBoundingClientRect()
+    const point = new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1,
+      1 - (event.clientY - rect.top) / rect.height * 2)
+    ray.setFromCamera(point, camera)
+    if (ray.intersectObjects(cortex.children, false)[0]?.object === target) select()
+  })
+  canvas.addEventListener('webglcontextlost', () => {
+    observer.disconnect()
+    orbit.dispose()
+    canvas.hidden = true
+    unavailable()
+  })
+  const selected = neutral.clone()
+  selected.color.setHex(0x298376)
+  return {
+    highlight() { target.material = selected; render() },
+    reset() { orbit.reset(); render() },
+  }
+}
