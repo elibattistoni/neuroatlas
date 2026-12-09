@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0"><title>NeuroAtlas · Left hemisphere</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header><span class="brand">Neuro<span>Atlas</span></span><span class="edition">Human cortical anatomy</span></header>
+  <main>
+    <div class="intro"><p class="eyebrow">Desikan–Killiany atlas</p><h1>Left hemisphere</h1></div>
+    <div class="workspace">
+      <section class="viewer" aria-label="Interactive cortical surface">
+        <div class="bar"><span>Pial surface</span><button id="reset" hidden>Reset view</button></div>
+        <div id="stage"><div id="notice" role="status">Loading cortical surface…</div></div>
+        <div class="controls" id="guide">The region index is available while the surface loads.</div>
+      </section>
+      <aside><h2>Region index</h2><p>Select a region to explore its anatomy.</p>
+        <button id="parcel" aria-controls="card" aria-expanded="false"><span>Left precentral gyrus</span><span aria-hidden="true">↗</span></button>
+        <article id="card" hidden aria-labelledby="name">
+          <p class="eyebrow">Left hemisphere</p><h2 id="name">Precentral gyrus</h2>
+          <p>This ridge of the frontal lobe lies just in front of the central sulcus. It contains the primary motor cortex, which helps control voluntary movement.</p>
+          <a href="https://www.ncbi.nlm.nih.gov/books/NBK544218/">Anatomical reference · StatPearls ↗</a>
+        </article>
+      </aside>
+    </div>
+    <footer><span>Surface by <a href="https://brainder.org/research/brain-for-blender/">Anderson M. Winkler</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span><a href="https://doi.org/10.1016/j.neuroimage.2006.01.021">Desikan et al. (2006) ↗</a></footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body></html>

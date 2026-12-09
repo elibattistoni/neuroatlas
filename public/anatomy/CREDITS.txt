@@ -1,0 +1,21 @@
+Left cerebral pial surface
+Original model: Anderson M. Winkler, Brain for Blender
+https://brainder.org/research/brain-for-blender/
+Source row: Desikan–Killiany atlas, one region per file, pial OBJ
+https://s3.us-east-2.amazonaws.com/brainder/software/brain4blender/smallfiles/pial_DK_obj.tar.bz2
+Archive SHA-256: fb2d99d1d18fd8f1c03c9b67fa9311363a784f7ba61055630dc7927e4704b00b
+
+Original and adapted mesh data: Creative Commons Attribution-ShareAlike 3.0
+Unported. See LICENSE.txt and https://creativecommons.org/licenses/by-sa/3.0/.
+
+Conversion for NeuroAtlas: each file in parcels.json comes from the archive
+directory pial_DK_obj/. All 35 lh.pial.DK.*.obj files are included, including
+the unknown surface. left.bin retains their shared XYZ coordinates (float32)
+and triangle winding. OBJ indices are converted to zero-based uint32. No
+reflection, individual recentering, smoothing, decimation or rescaling was
+applied. Vertex normals are computed for shading. Colour is assigned by the
+viewer. The selectable parcel is lh.pial.DK.precentral.obj.
+
+Atlas: Desikan RS et al. An automated labeling system for subdividing the
+human cerebral cortex on MRI scans into gyral based regions of interest.
+NeuroImage 31 (2006), 968–980. https://doi.org/10.1016/j.neuroimage.2006.01.021
