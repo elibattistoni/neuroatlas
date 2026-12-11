@@ -6,7 +6,7 @@ A static atlas for exploring the left cerebral cortex. The first interaction foc
 
 Use Node.js 22.12 or later and npm. Run `npm ci --ignore-scripts`, then `npm run dev` and open the local address printed by Vite. Run `npm run build` for the type-checked static site or `npm run preview` to serve the production output.
 
-Drag to rotate, scroll or pinch to zoom, and use **Reset view** to return to the left lateral view. Click the precentral gyrus or activate **Left precentral gyrus** with Enter or Space. The button and anatomical reference work when WebGL is unavailable.
+Drag to rotate, scroll or pinch to zoom, and use **Reset view** to restore the starting angle and zoom. The active parcel and its card stay selected. Click the precentral gyrus or activate **Left precentral gyrus** with Enter or Space. The button and anatomical reference work when WebGL is unavailable.
 
 ## Browser compatibility
 
@@ -16,7 +16,7 @@ Manual results for the single-region release at `f171f6e` (11 Dec 2026).
 | --- | --- |
 | Safari on macOS | Passed initial rendering, drag rotation, scroll zoom, reset, click and keyboard selection, and the WebGL fallback. |
 | Firefox | Not checked. |
-| Physical touchscreen | One-finger rotation, pinch zoom, and tap selection were not checked. |
+| Physical touchscreen | Passed initial rendering, one-finger rotation, two-finger pinch zoom, reset, and tap selection on a phone. Phone model and browser were not recorded. |
 
 Keyboard and fallback were verified in Safari 27.2 on macOS 27.2.1. Enter and Space each opened the card and highlighted the parcel on separate loads. For the fallback, a local test page blocked WebGL context creation before the viewer started. The unavailable message appeared, **Reset view** was hidden, and the region button opened the card with its anatomical reference.
 
@@ -25,7 +25,7 @@ Use `npm run build` and `npm run preview` to test the production build. Reload b
 - **Pointer:** Drag to rotate and scroll to zoom, then use **Reset view** to return to the initial view. Click neutral cortex and confirm the card stays closed. Click the precentral gyrus and confirm that the parcel turns teal and the card opens.
 - **Keyboard:** Tab to **Left precentral gyrus**. Test Enter and Space on separate reloads. Each should open the same card and highlight the same parcel.
 - **WebGL unavailable:** Reload with WebGL disabled in a test browser profile. Confirm **3D surface unavailable** appears and **Reset view** is hidden. Use **Left precentral gyrus** to open the card and verify the anatomical reference is available.
-- **Physical touch:** Drag with one finger and pinch with two fingers. The view should rotate and zoom without opening the card. Tap the precentral gyrus to open the card and highlight the parcel.
+- **Physical touch:** Drag with one finger and pinch with two fingers. The view should rotate and zoom without opening the card. Tap the precentral gyrus to open the card and highlight the parcel. After rotating or zooming, use **Reset view** and confirm the starting angle and zoom return and the selection stays active.
 
 ## Anatomy and provenance
 
