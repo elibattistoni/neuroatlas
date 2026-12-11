@@ -1,0 +1,182 @@
+{
+  "regions": [
+    {
+      "file": "lh.pial.DK.bankssts.obj",
+      "label": "Banks of the superior temporal sulcus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.caudalanteriorcingulate.obj",
+      "label": "Caudal anterior cingulate",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.caudalmiddlefrontal.obj",
+      "label": "Caudal middle frontal",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.cuneus.obj",
+      "label": "Cuneus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.entorhinal.obj",
+      "label": "Entorhinal cortex",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.frontalpole.obj",
+      "label": "Frontal pole",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.fusiform.obj",
+      "label": "Fusiform gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.inferiorparietal.obj",
+      "label": "Inferior parietal",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.inferiortemporal.obj",
+      "label": "Inferior temporal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.insula.obj",
+      "label": "Insula",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.isthmuscingulate.obj",
+      "label": "Isthmus of the cingulate gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.lateraloccipital.obj",
+      "label": "Lateral occipital cortex",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.lateralorbitofrontal.obj",
+      "label": "Lateral orbitofrontal cortex",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.lingual.obj",
+      "label": "Lingual gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.medialorbitofrontal.obj",
+      "label": "Medial orbitofrontal cortex",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.middletemporal.obj",
+      "label": "Middle temporal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.paracentral.obj",
+      "label": "Paracentral lobule",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.parahippocampal.obj",
+      "label": "Parahippocampal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.parsopercularis.obj",
+      "label": "Pars opercularis",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.parsorbitalis.obj",
+      "label": "Pars orbitalis",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.parstriangularis.obj",
+      "label": "Pars triangularis",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.pericalcarine.obj",
+      "label": "Pericalcarine cortex",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.postcentral.obj",
+      "label": "Postcentral gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.posteriorcingulate.obj",
+      "label": "Posterior cingulate",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.precentral.obj",
+      "label": "Precentral gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.precuneus.obj",
+      "label": "Precuneus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.rostralanteriorcingulate.obj",
+      "label": "Rostral anterior cingulate",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.rostralmiddlefrontal.obj",
+      "label": "Rostral middle frontal",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.superiorfrontal.obj",
+      "label": "Superior frontal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.superiorparietal.obj",
+      "label": "Superior parietal",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.superiortemporal.obj",
+      "label": "Superior temporal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.supramarginal.obj",
+      "label": "Supramarginal gyrus",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.temporalpole.obj",
+      "label": "Temporal pole",
+      "hemisphere": "left"
+    },
+    {
+      "file": "lh.pial.DK.transversetemporal.obj",
+      "label": "Transverse temporal gyrus",
+      "hemisphere": "left"
+    }
+  ],
+  "excluded": [
+    {
+      "file": "lh.pial.DK.unknown.obj",
+      "label": "Unknown",
+      "hemisphere": "left",
+      "reason": "The mesh has no named Desikan–Killiany region."
+    }
+  ]
+}
