@@ -8,6 +8,23 @@ Use Node.js 22.12 or later and npm. Run `npm ci --ignore-scripts`, then `npm run
 
 Drag to rotate, scroll or pinch to zoom, and use **Reset view** to return to the left lateral view. Click the precentral gyrus or activate **Left precentral gyrus** with Enter or Space. The button and anatomical reference work when WebGL is unavailable.
 
+## Browser compatibility
+
+Manual results for the single-region release at `f171f6e` (11 Dec 2026).
+
+| Environment | Result |
+| --- | --- |
+| Safari on macOS | Passed initial rendering, drag rotation, scroll zoom, reset, and click selection of the precentral gyrus. Keyboard selection and WebGL fallback were not checked. |
+| Firefox | Not checked. |
+| Physical touchscreen | One-finger rotation, pinch zoom, and tap selection were not checked. |
+
+Use `npm run build` and `npm run preview` to test the production build. Reload before each selection check so the card starts closed.
+
+- **Pointer:** Drag to rotate and scroll to zoom, then use **Reset view** to return to the initial view. Click neutral cortex and confirm the card stays closed. Click the precentral gyrus and confirm that the parcel turns teal and the card opens.
+- **Keyboard:** Tab to **Left precentral gyrus**. Test Enter and Space on separate reloads. Each should open the same card and highlight the same parcel.
+- **WebGL unavailable:** Reload with WebGL disabled in a test browser profile. Confirm **3D surface unavailable** appears and **Reset view** is hidden. Use **Left precentral gyrus** to open the card and verify the anatomical reference is available.
+- **Physical touch:** Drag with one finger and pinch with two fingers. The view should rotate and zoom without opening the card. Tap the precentral gyrus to open the card and highlight the parcel.
+
 ## Anatomy and provenance
 
 The bundled surface uses 35 left hemisphere files from Anderson M. Winkler’s [Brain for Blender](https://brainder.org/research/brain-for-blender/) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The atlas is described by [Desikan et al. (2006)](https://doi.org/10.1016/j.neuroimage.2006.01.021). The card’s anatomical description is based on [StatPearls, Neuroanatomy, Precentral Gyrus](https://www.ncbi.nlm.nih.gov/books/NBK544218/).
