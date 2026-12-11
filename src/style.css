@@ -2,7 +2,7 @@
 :root { color: #242d2b; background: #f8f7f2; font: 16px/1.5 "Helvetica Neue", Arial, sans-serif }
 body { margin: 0 }
 header, main { width: min(1240px, 92%); margin: auto }
-header, footer, .bar, #parcel { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+header, footer, .bar, .region-button { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
 header { padding: 18px 0; border-bottom: 1px solid #bec5bb }
 .brand { font: 600 26px Georgia, serif; letter-spacing: -.06em }
 .brand span { color: #386454 }
@@ -13,7 +13,7 @@ h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; margin
 h1 { font-size: clamp(44px, 5vw, 72px); letter-spacing: -.055em }
 h2 { font-size: 30px; letter-spacing: -.04em }
 .workspace { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(230px, 1fr); gap: clamp(18px, 3vw, 48px) }
-.viewer { background: #e8ebe4; border: 1px solid #c8cfc4; border-radius: 6px; overflow: hidden }
+.viewer { align-self: start; background: #e8ebe4; border: 1px solid #c8cfc4; border-radius: 6px; overflow: hidden }
 .bar, .controls { padding: 11px 18px; color: #374b42 }
 .bar { height: 48px }
 #stage { height: clamp(280px, 48vh, 570px); position: relative; background: radial-gradient(ellipse at center, #f8f9f4, transparent 70%) }
@@ -25,11 +25,18 @@ aside { border-top: 2px solid #486554; padding-top: 22px }
 aside p { font-size: .96rem }
 button { cursor: pointer; color: inherit; font: inherit }
 #reset { border: 1px solid #aeb8ac; border-radius: 4px; background: transparent; padding: 3px 9px }
-#parcel { background: #fffefa; border: 1px solid #b1bdb1; width: 100%; padding: 12px 14px; border-radius: 4px; text-align: left; font-weight: 600 }
-#parcel[aria-expanded=true] { border-color: #256c61; background: #dcebe3 }
-#card { margin-top: 22px; border-left: 3px solid #27786c; padding-left: 17px }
+.region-button { background: #fffefa; border: 1px solid #b1bdb1; width: 100%; padding: 12px 14px; border-radius: 4px; text-align: left; font-weight: 600 }
+.region-button + .region-button { margin-top: 8px }
+.precentral { --region-color: #298376 }
+.postcentral { --region-color: #ad523b }
+.region-button[aria-expanded=true] {
+  border-color: var(--region-color);
+  background: color-mix(in srgb, var(--region-color) 18%, #fffefa);
+}
+#all-regions[aria-pressed=true] { border-color: #486554; background: #e8ebe4 }
+.region-card { margin-top: 22px; border-left: 3px solid var(--region-color); padding-left: 17px }
 a { color: #315f50; text-underline-offset: .17em }
-#card a { font-size: .86rem }
+.region-card a { font-size: .86rem }
 :focus-visible { outline: 3px solid #2260a0; outline-offset: 3px }
 footer { align-items: baseline; flex-wrap: wrap; margin: 26px 0; border-top: 1px solid #c8cfc4; padding-top: 16px }
 [hidden] { display: none !important }

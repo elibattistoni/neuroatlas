@@ -2,9 +2,13 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 type Parcel = { file: string; offset: number; vertices: number; triangles: number }
-const precentral = 'lh.pial.DK.precentral.obj'
 
-export async function openSurface(stage: HTMLElement, select: () => void, setAvailable: (ready: boolean) => void) {
+export async function openSurface(
+  stage: HTMLElement,
+  regions: readonly { file: string; color: string }[],
+  select: (file: string) => void,
+  setAvailable: (ready: boolean) => void,
+) {
   const base = import.meta.env.BASE_URL + 'anatomy/'
   const [manifest, data] = await Promise.all(['parcels.json', 'left.bin'].map(path => fetch(base + path)))
   if (!manifest.ok || !data.ok) throw new Error('Surface download failed')
@@ -23,8 +27,14 @@ export async function openSurface(stage: HTMLElement, select: () => void, setAva
     mesh.name = parcel.file
     cortex.add(mesh)
   }
-  const target = cortex.getObjectByName(precentral)
-  if (!(target instanceof THREE.Mesh)) throw new Error('Missing precentral gyrus')
+  const selectable = new Map<string, { mesh: THREE.Mesh; material: THREE.MeshStandardMaterial }>()
+  for (const { file, color } of regions) {
+    const mesh = cortex.getObjectByName(file)
+    if (!(mesh instanceof THREE.Mesh)) throw new Error(`Missing selectable parcel: ${file}`)
+    const material = neutral.clone()
+    material.color.setStyle(color)
+    selectable.set(file, { mesh, material })
+  }
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
   const canvas = renderer.domElement
@@ -78,7 +88,7 @@ export async function openSurface(stage: HTMLElement, select: () => void, setAva
   observer.observe(stage)
   resize()
 
-  // Test all surfaces so nearer neutral cortex occludes the selectable parcel.
+  // Test all surfaces so nearer neutral cortex occludes selectable parcels.
   const ray = new THREE.Raycaster()
   let tap: { id: number; x: number; y: number } | undefined
   canvas.addEventListener('pointerdown', event => {
@@ -96,7 +106,8 @@ export async function openSurface(stage: HTMLElement, select: () => void, setAva
     const point = new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1,
       1 - (event.clientY - rect.top) / rect.height * 2)
     ray.setFromCamera(point, camera)
-    if (ray.intersectObjects(cortex.children, false)[0]?.object === target) select()
+    const hit = ray.intersectObjects(cortex.children, false)[0]?.object
+    if (hit && selectable.has(hit.name)) select(hit.name)
   })
   canvas.addEventListener('webglcontextlost', () => {
     tap = undefined
@@ -110,10 +121,13 @@ export async function openSurface(stage: HTMLElement, select: () => void, setAva
     resize()
     setAvailable(true)
   })
-  const selected = neutral.clone()
-  selected.color.setHex(0x298376)
   return {
-    highlight() { target.material = selected; render() },
+    highlight(files: readonly string[]) {
+      for (const [file, { mesh, material }] of selectable) {
+        mesh.material = files.includes(file) ? material : neutral
+      }
+      render()
+    },
     reset() { orbit.reset(); render() },
   }
 }

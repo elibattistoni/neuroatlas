@@ -16,11 +16,18 @@
         <div class="controls" id="guide">The region index is available while the surface loads.</div>
       </section>
       <aside><h2>Region index</h2><p>Select a region to explore its anatomy.</p>
-        <button id="parcel" aria-controls="card" aria-expanded="false"><span>Left precentral gyrus</span><span aria-hidden="true">↗</span></button>
-        <article id="card" hidden aria-labelledby="name">
-          <p class="eyebrow">Left hemisphere</p><h2 id="name">Precentral gyrus</h2>
+        <button class="region-button precentral" data-parcel="lh.pial.DK.precentral.obj" aria-controls="precentral-card" aria-expanded="false"><span>Left precentral gyrus</span><span aria-hidden="true">↗</span></button>
+        <button class="region-button postcentral" data-parcel="lh.pial.DK.postcentral.obj" aria-controls="postcentral-card" aria-expanded="false"><span>Left postcentral gyrus</span><span aria-hidden="true">↗</span></button>
+        <button class="region-button" id="all-regions" aria-controls="precentral-card postcentral-card" aria-pressed="false">All</button>
+        <article class="region-card precentral" id="precentral-card" hidden aria-labelledby="precentral-name">
+          <p class="eyebrow">Left hemisphere</p><h2 id="precentral-name">Precentral gyrus</h2>
           <p>This ridge of the frontal lobe lies just in front of the central sulcus. It contains the primary motor cortex, which helps control voluntary movement.</p>
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK544218/">Anatomical reference · StatPearls ↗</a>
+        </article>
+        <article class="region-card postcentral" id="postcentral-card" hidden aria-labelledby="postcentral-name">
+          <p class="eyebrow">Left hemisphere</p><h2 id="postcentral-name">Postcentral gyrus</h2>
+          <p>This ridge of the parietal lobe lies just behind the central sulcus. It contains the primary somatosensory cortex, which processes sensations such as touch and pressure.</p>
+          <a href="https://www.ncbi.nlm.nih.gov/books/NBK549825/">Anatomical reference · StatPearls ↗</a>
         </article>
       </aside>
     </div>
