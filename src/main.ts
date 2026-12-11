@@ -16,9 +16,11 @@ let highlight: ((files: readonly string[]) => void) | undefined
 
 function selectRegions(files: readonly string[]) {
   selectedFiles = files
-  all.setAttribute('aria-pressed', String(files === allFiles))
+  const showingAll = files === allFiles
+  all.setAttribute('aria-current', String(showingAll))
   for (const region of regions) {
     const active = files.includes(region.file)
+    region.button.setAttribute('aria-current', String(active && !showingAll))
     region.button.setAttribute('aria-expanded', String(active))
     region.card.hidden = !active
   }

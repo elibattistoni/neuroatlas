@@ -33,7 +33,7 @@ button { cursor: pointer; color: inherit; font: inherit }
   border-color: var(--region-color);
   background: color-mix(in srgb, var(--region-color) 18%, #fffefa);
 }
-#all-regions[aria-pressed=true] { border-color: #486554; background: #e8ebe4 }
+#all-regions[aria-current=true] { border-color: #486554; background: #e8ebe4 }
 .region-card { margin-top: 22px; border-left: 3px solid var(--region-color); padding-left: 17px }
 a { color: #315f50; text-underline-offset: .17em }
 .region-card a { font-size: .86rem }
