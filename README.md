@@ -14,9 +14,11 @@ Manual results for the single-region release at `f171f6e` (11 Dec 2026).
 
 | Environment | Result |
 | --- | --- |
-| Safari on macOS | Passed initial rendering, drag rotation, scroll zoom, reset, and click selection of the precentral gyrus. Keyboard selection and WebGL fallback were not checked. |
+| Safari on macOS | Passed initial rendering, drag rotation, scroll zoom, reset, click and keyboard selection, and the WebGL fallback. |
 | Firefox | Not checked. |
 | Physical touchscreen | One-finger rotation, pinch zoom, and tap selection were not checked. |
+
+Keyboard and fallback were verified in Safari 27.2 on macOS 27.2.1. Enter and Space each opened the card and highlighted the parcel on separate loads. For the fallback, a local test page blocked WebGL context creation before the viewer started. The unavailable message appeared, **Reset view** was hidden, and the region button opened the card with its anatomical reference.
 
 Use `npm run build` and `npm run preview` to test the production build. Reload before each selection check so the card starts closed.
 
