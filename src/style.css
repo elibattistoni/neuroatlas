@@ -29,6 +29,7 @@ button { cursor: pointer; color: inherit; font: inherit }
 .region-button + .region-button { margin-top: 8px }
 .precentral { --region-color: #298376 }
 .postcentral { --region-color: #ad523b }
+.lateral-occipital { --region-color: #7256a5 }
 .region-button[aria-expanded=true] {
   border-color: var(--region-color);
   background: color-mix(in srgb, var(--region-color) 18%, #fffefa);

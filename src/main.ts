@@ -40,7 +40,7 @@ function setAvailable(ready: boolean) {
   notice.hidden = ready
   notice.textContent = '3D surface unavailable'
   guide.textContent = ready
-    ? 'Drag to rotate · Scroll or pinch to zoom · Click the precentral or postcentral gyrus to select'
+    ? 'Drag to rotate · Scroll or pinch to zoom · Click the precentral gyrus, postcentral gyrus, or lateral occipital cortex'
     : 'Use the region index to explore the anatomy.'
 }
 
