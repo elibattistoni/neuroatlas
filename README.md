@@ -6,7 +6,7 @@ A static atlas for exploring the left cerebral cortex. The first interaction foc
 
 Use Node.js 22.12 or later and npm. Run `npm ci --ignore-scripts`, then `npm run dev` and open the local address printed by Vite. Run `npm run build` for the type-checked static site or `npm run preview` to serve the production output.
 
-Drag to rotate, scroll or pinch to zoom, and use **Reset view** to restore the starting angle and zoom. The active parcel and its card stay selected. Click the precentral gyrus or activate **Left precentral gyrus** with Enter or Space. The button and anatomical reference work when WebGL is unavailable.
+Drag to rotate, scroll or pinch to zoom, and use **Reset view** to restore the starting angle and zoom. The parcel stays highlighted and its card stays open. Click the precentral gyrus or activate **Left precentral gyrus** with Enter or Space. The button and anatomical reference work when WebGL is unavailable.
 
 ## Browser compatibility
 
@@ -15,10 +15,10 @@ Manual results for the single-region release at `f171f6e` (11 Dec 2026).
 | Environment | Result |
 | --- | --- |
 | Safari on macOS | Passed initial rendering, drag rotation, scroll zoom, reset, click and keyboard selection, and the WebGL fallback. |
-| Firefox | Not checked. |
+| Firefox 162.0 on macOS 27.2.1 | Passed initial rendering, drag rotation, scroll zoom, reset, click and keyboard selection, and the WebGL fallback. |
 | Physical touchscreen | Passed initial rendering, one-finger rotation, two-finger pinch zoom, reset, and tap selection on a phone. Phone model and browser were not recorded. |
 
-Keyboard and fallback were verified in Safari 27.2 on macOS 27.2.1. Enter and Space each opened the card and highlighted the parcel on separate loads. For the fallback, a local test page blocked WebGL context creation before the viewer started. The unavailable message appeared, **Reset view** was hidden, and the region button opened the card with its anatomical reference.
+Keyboard and fallback were verified in Safari 27.2 and Firefox 162.0 on macOS 27.2.1. In both browsers, Enter and Space each opened the card and highlighted the parcel on separate loads. For the fallback, a local test page blocked WebGL context creation before the viewer started. The unavailable message appeared, **Reset view** was hidden, and the region button opened the card with its anatomical reference.
 
 Use `npm run build` and `npm run preview` to test the production build. Reload before each selection check so the card starts closed.
 
